@@ -11,6 +11,8 @@
 | [指定蓝色方块抓放 · 2 分 10 秒](demos/blue-pick-place.mp4) | 夹爪调整位置后闭合，携带方块移到左侧，随后松开并抬起。 |
 | [批量模式中的一次放置 · 1 分 36 秒](demos/scan-and-place.mp4) | 扫描找到蓝色方块后，机械臂在下降时修正对齐，把方块送到预设槽位。此次运行记录放置 1 块。 |
 
+绿框和十字标出蓝色方块及其中心，青框和虚线标出两侧夹爪及其内缘。画面左上角的“视觉回放”表示根据录像重新检测，“日志采样”表示用运行时保存的坐标在对应画面上重绘。下方的“运行记录”显示当时测得的对齐偏差、闭合条件和放置前的夹持复检结果。日志与录像按时间和目标位置近似对齐。
+
 ## 抓取流程
 
 1. 机械臂移到观察姿态。控制台用 HSV 颜色阈值识别红、黄、绿、蓝、紫色方块，也支持用课程 ONNX 模型识别猫和鸟图案。
@@ -24,15 +26,6 @@
 控制端使用 Windows、Python 3、NumPy、OpenCV 和 OpenSSH 客户端。机器人端需提供 Python 2、OpenCV、NumPy 和 `pymycobot`，并能访问机械臂串口与夹爪摄像头。图案识别另外需要课程模型 `beetle_obj.onnx`，将其放入 `outputs/br280-console/`。
 
 在本机 OpenSSH 配置里设置机器人别名 `br280`，确认 `ssh br280` 可以用密钥登录。夹爪摄像头默认使用 `/dev/video2`。使用其他设备节点时可设置环境变量 `BR280_WRIST_CAMERA`，使用单独的 SSH 配置文件时可设置 `BR280_SSH_CONFIG`。
-
-从仓库根目录在 PowerShell 中运行以下命令。这里假设已有名为 `dev` 的 Conda 环境。
-
-```powershell
-conda activate dev
-python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple numpy opencv-python
-Set-Location outputs/br280-console
-python server.py
-```
 
 启动后在浏览器打开 `http://127.0.0.1:18762/`。首次实机运行前，先用手动单步移动核对坐标方向、桌面高度和夹爪位置，再按自己的桌面调整[任务布局](outputs/br280-console/task_layout.json)中的扫描点与放置槽位。硬件急停应保持可用。
 
